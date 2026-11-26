@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loja de teste · widget × Zendesk</title>
+  <style>
+    body{margin:0;font-family:system-ui,sans-serif;background:#faf7f5;color:#222}
+    header{padding:20px 24px;background:#fff;border-bottom:1px solid #eee;font-weight:700;font-size:20px}
+    main{max-width:960px;margin:0 auto;padding:24px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+    .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px #0001}
+    .img{height:140px;border-radius:8px;background:linear-gradient(135deg,#f3d9e3,#e9e4f7)}
+    .roteiro{background:#fff;border-left:4px solid #2563eb;padding:12px 16px;margin-bottom:24px;border-radius:6px;font-size:14px;line-height:1.5}
+  </style>
+  <!-- Widget AgentShop: loja "Beautyin Insta Teste" (loja-matriz), produção -->
+  <script async src="https://erp.agentshop.com.br/api/widget/loader/80e43ef3-9081-4f7d-b8d3-7311756d6b5d.js"></script>
+</head>
+<body>
+  <header>Loja de teste</header>
+  <main>
+    <div class="roteiro">
+      <b>Roteiro widget ⇄ Zendesk (d3v-agentshop)</b><br>
+      1. Abra o chat (canto inferior direito) e peça para falar com um atendente.<br>
+      2. Informe nome/e-mail quando pedir → ticket nasce na conta d3v-agentshop.<br>
+      3. Responda pelo ticket na Zendesk → a resposta chega aqui no widget.<br>
+      4. Resolva o ticket → o chat volta para a IA.
+    </div>
+    <div class="grid">
+      <div class="card"><div class="img"></div><p>Sérum Facial Vitamina C</p><b>R$ 89,90</b></div>
+      <div class="card"><div class="img"></div><p>Hidratante Corporal 400ml</p><b>R$ 49,90</b></div>
+      <div class="card"><div class="img"></div><p>Máscara Capilar Reparadora</p><b>R$ 64,90</b></div>
+      <div class="card"><div class="img"></div><p>Protetor Solar FPS 50</p><b>R$ 79,90</b></div>
+    </div>
+  </main>
+</body>
+</html>
