@@ -3,35 +3,116 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Loja de teste · widget × Zendesk</title>
+  <title>Atelier Teste · widget × Zendesk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    body{margin:0;font-family:system-ui,sans-serif;background:#faf7f5;color:#222}
-    header{padding:20px 24px;background:#fff;border-bottom:1px solid #eee;font-weight:700;font-size:20px}
-    main{max-width:960px;margin:0 auto;padding:24px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-    .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px #0001}
-    .img{height:140px;border-radius:8px;background:linear-gradient(135deg,#f3d9e3,#e9e4f7)}
-    .roteiro{background:#fff;border-left:4px solid #2563eb;padding:12px 16px;margin-bottom:24px;border-radius:6px;font-size:14px;line-height:1.5}
+    :root{--ink:#111;--muted:#6b6b6b;--line:#e8e4df;--bg:#fff;--cream:#f6f1ea;--blush:#f3dfd8;--sage:#dfe6dc;--sky:#dde5ee;--sand:#efe3cf}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .bar{background:var(--ink);color:#fff;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:9px 16px}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(6px);z-index:5}
+    nav .links{display:flex;gap:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .logo{font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:.32em;text-transform:uppercase}
+    .icons{display:flex;gap:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:72vh}
+    .hero .visual{background:var(--blush);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .hero .visual svg{width:72%;max-width:520px}
+    .hero .copy{display:flex;flex-direction:column;justify-content:center;padding:56px 64px;background:var(--cream)}
+    .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+    h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(40px,5vw,68px);line-height:1.02;margin:14px 0 20px}
+    h1 em{font-style:italic}
+    .btn{display:inline-block;border:1px solid var(--ink);padding:14px 30px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:.2s}
+    .btn:hover{background:var(--ink);color:#fff}
+    section{padding:72px 32px;max-width:1280px;margin:0 auto}
+    .sechead{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}
+    h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:38px;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .p .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;margin-bottom:14px;position:relative}
+    .p .ph svg{width:62%}
+    .p .tag{position:absolute;top:12px;left:12px;background:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px}
+    .p .name{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+    .p .price{font-size:13px;color:var(--muted)}
+    .dots{display:flex;gap:6px;margin-top:8px}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid #0002}
+    .edit{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .edit div{aspect-ratio:16/10;display:flex;flex-direction:column;justify-content:end;padding:32px}
+    .edit h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:34px;margin:0 0 10px}
+    .test{max-width:1280px;margin:0 auto;padding:0 32px}
+    .test details{border:1px solid var(--line);padding:16px 20px;font-size:13px;line-height:1.7;background:#fcfbf9}
+    .test summary{cursor:pointer;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+    footer{border-top:1px solid var(--line);margin-top:72px;padding:48px 32px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;font-size:12px;color:var(--muted);line-height:2}
+    footer b{display:block;color:var(--ink);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin-bottom:6px}
+    @media (max-width:860px){
+      nav{padding:14px 16px}nav .links{display:none}.logo{font-size:22px}
+      .hero{grid-template-columns:1fr}.hero .visual{min-height:46vh}.hero .copy{padding:36px 20px}
+      section{padding:48px 16px}.test{padding:0 16px}
+      .grid{grid-template-columns:repeat(2,1fr);gap:14px}.edit{grid-template-columns:1fr}
+      footer{grid-template-columns:1fr 1fr;padding:36px 16px}
+    }
   </style>
-  <!-- Widget AgentShop: loja "Beautyin Insta Teste" (loja-matriz), produção -->
+  <!-- Widget AgentShop: loja de teste "Beautyin Insta Teste" (loja-matriz), produção -->
   <script async src="https://erp.agentshop.com.br/api/widget/loader/80e43ef3-9081-4f7d-b8d3-7311756d6b5d.js"></script>
 </head>
 <body>
-  <header>Loja de teste</header>
-  <main>
-    <div class="roteiro">
-      <b>Roteiro widget ⇄ Zendesk (d3v-agentshop)</b><br>
-      1. Abra o chat (canto inferior direito) e peça para falar com um atendente.<br>
-      2. Informe nome/e-mail quando pedir → ticket nasce na conta d3v-agentshop.<br>
-      3. Responda pelo ticket na Zendesk → a resposta chega aqui no widget.<br>
-      4. Resolva o ticket → o chat volta para a IA.
+  <div class="bar">Frete grátis acima de R$ 499 · Troca fácil em 30 dias</div>
+  <nav>
+    <div class="links"><a href="#">Novidades</a><a href="#">Sapatos</a><a href="#">Sandálias</a><a href="#">Bolsas</a></div>
+    <div class="logo">Atelier</div>
+    <div class="icons"><a href="#">Buscar</a><a href="#">Conta</a><a href="#">Sacola (0)</a></div>
+  </nav>
+
+  <div class="hero">
+    <div class="visual">
+      <svg viewBox="0 0 400 260" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M40 200 C 90 196 150 150 200 120 C 240 96 270 70 300 68 C 330 66 350 90 352 120 L 356 210"/>
+        <path d="M40 200 L 300 206 L 356 210"/>
+        <path d="M300 206 L 310 250 L 322 250 L 320 208"/>
+        <path d="M150 162 C 170 150 200 152 214 168"/>
+        <path d="M268 74 C 262 110 280 140 330 150"/>
+      </svg>
     </div>
+    <div class="copy">
+      <span class="eyebrow">Nova coleção · Verão</span>
+      <h1>Feitos para <em>andar</em><br>leve o dia todo</h1>
+      <p style="color:var(--muted);max-width:420px;line-height:1.7;margin:0 0 28px">Salto confortável, couro macio e as cores da estação. Fale com a nossa consultora pelo chat no canto da tela.</p>
+      <a class="btn" href="#novidades">Ver novidades</a>
+    </div>
+  </div>
+
+  <section id="novidades">
+    <div class="sechead"><h2>Novidades</h2><a class="eyebrow" href="#">Ver tudo →</a></div>
     <div class="grid">
-      <div class="card"><div class="img"></div><p>Sérum Facial Vitamina C</p><b>R$ 89,90</b></div>
-      <div class="card"><div class="img"></div><p>Hidratante Corporal 400ml</p><b>R$ 49,90</b></div>
-      <div class="card"><div class="img"></div><p>Máscara Capilar Reparadora</p><b>R$ 64,90</b></div>
-      <div class="card"><div class="img"></div><p>Protetor Solar FPS 50</p><b>R$ 79,90</b></div>
+      <div class="p"><div class="ph" style="background:var(--blush)"><span class="tag">Novo</span><svg viewBox="0 0 200 120" fill="none" stroke="#111" stroke-width="2"><path d="M14 92 C50 90 80 60 104 48 C124 38 140 32 156 34 C172 36 180 52 180 70 L182 98 L14 92Z"/><path d="M156 98 L160 116 L168 116 L168 98"/></svg></div><p class="name">Scarpin Lume</p><p class="price">R$ 689</p><div class="dots"><i style="background:#f3dfd8"></i><i style="background:#111"></i><i style="background:#efe3cf"></i></div></div>
+      <div class="p"><div class="ph" style="background:var(--sage)"><svg viewBox="0 0 200 120" fill="none" stroke="#111" stroke-width="2"><path d="M14 94 L182 96"/><path d="M40 94 C60 60 90 44 120 44"/><path d="M70 94 C84 70 110 56 140 56"/><path d="M150 96 L154 116 L164 116 L162 96"/></svg></div><p class="name">Sandália Brisa</p><p class="price">R$ 549</p><div class="dots"><i style="background:#dfe6dc"></i><i style="background:#efe3cf"></i></div></div>
+      <div class="p"><div class="ph" style="background:var(--sand)"><span class="tag">Mais vendido</span><svg viewBox="0 0 200 120" fill="none" stroke="#111" stroke-width="2"><path d="M14 96 C30 70 70 66 100 66 C140 66 170 72 182 96 Z"/><path d="M60 70 C80 56 120 56 140 70"/></svg></div><p class="name">Mule Areia</p><p class="price">R$ 459</p><div class="dots"><i style="background:#efe3cf"></i><i style="background:#fff"></i><i style="background:#111"></i></div></div>
+      <div class="p"><div class="ph" style="background:var(--sky)"><svg viewBox="0 0 200 120" fill="none" stroke="#111" stroke-width="2"><path d="M14 94 C50 92 80 64 104 52 C124 42 140 38 156 40 C172 42 180 56 180 72 L182 98 L14 94Z"/><path d="M96 56 L120 20 L150 40"/><path d="M156 98 L160 116 L168 116 L168 98"/></svg></div><p class="name">Slingback Céu</p><p class="price">R$ 729</p><div class="dots"><i style="background:#dde5ee"></i><i style="background:#f3dfd8"></i></div></div>
     </div>
-  </main>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="edit">
+      <div style="background:var(--cream)"><span class="eyebrow">Editorial</span><h3>O guia do salto confortável</h3><a class="eyebrow" href="#">Descobrir →</a></div>
+      <div style="background:var(--blush)"><span class="eyebrow">Atendimento</span><h3>Dúvida de numeração? Chame no chat</h3><a class="eyebrow" href="#">Falar agora →</a></div>
+    </div>
+  </section>
+
+  <div class="test">
+    <details>
+      <summary>Roteiro de teste · widget ⇄ Zendesk</summary>
+      1. Abra o chat (canto inferior direito) e peça para falar com um atendente.<br>
+      2. Informe nome e e-mail quando o chat pedir → o ticket nasce na Zendesk <code>d3v-agentshop</code>.<br>
+      3. Responda pelo ticket na Zendesk → a resposta chega aqui no widget.<br>
+      4. Resolva o ticket → o chat volta para a IA.<br>
+      <span style="color:var(--muted)">Loja fictícia, só para teste. Produtos e preços ilustrativos.</span>
+    </details>
+  </div>
+
+  <footer>
+    <div><span class="logo" style="font-size:22px;color:var(--ink)">Atelier</span><p>Loja fictícia de demonstração do chat AgentShop.</p></div>
+    <div><b>Ajuda</b>Trocas<br>Entregas<br>Tabela de medidas</div>
+    <div><b>Loja</b>Novidades<br>Sapatos<br>Bolsas</div>
+    <div><b>Contato</b>Chat no site<br>Seg a sex, 9h às 18h</div>
+  </footer>
 </body>
 </html>
