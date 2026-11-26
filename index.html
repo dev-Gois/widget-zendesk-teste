@@ -52,7 +52,23 @@
     }
   </style>
   <!-- Widget AgentShop: loja de teste "Beautyin Insta Teste" (loja-matriz), produção -->
-  <script async src="https://erp.agentshop.com.br/api/widget/loader/80e43ef3-9081-4f7d-b8d3-7311756d6b5d.js"></script>
+  <!-- AgentShop Widget -->
+  <script>
+    // Compatibilidade do widget: não remova.
+    window.process = window.process || { env: { NODE_ENV: "production" } };
+    window.agentshopSettings = {
+      app_id: "80e43ef3-9081-4f7d-b8d3-7311756d6b5d",
+      api_url: "https://erp.agentshop.com.br",
+      primary_color: "#2563eb",
+      alignment: "right",
+      horizontal_padding: 20,
+      vertical_padding: 20,
+      greeting: "Como posso ajudar?",
+      border_radius: 0,
+      icons: {"chat_bubble":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGNsYXNzPSJsdWNpZGUgbHVjaWRlLWluZm8taWNvbiBsdWNpZGUtaW5mbyI+PGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz48cGF0aCBkPSJNMTIgMTZ2LTQiLz48cGF0aCBkPSJNMTIgOGguMDEiLz48L3N2Zz4="}
+    };
+  </script>
+  <script src="https://web.agentshop.com.br/widget.js" async></script>
 </head>
 <body>
   <div class="bar">Frete grátis acima de R$ 499 · Troca fácil em 30 dias</div>
